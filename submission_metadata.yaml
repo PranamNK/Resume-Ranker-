@@ -1,0 +1,57 @@
+team_name: "your-team-name-here"
+
+primary_contact:
+  name: "Full Name"
+  email: "primary@example.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Full Name"
+    email: "primary@example.com"
+    role: "ML Engineer / Team Lead"
+
+github_repo: "https://github.com/YOUR_USERNAME/YOUR_REPO"
+
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+
+reproduce_command: "python rank.py --candidates ./INSTRUCTIONS/candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Windows Local Machine"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 40
+
+ai_tools_used:
+  - "Antigravity (Google DeepMind)"
+
+ai_usage_summary: |
+  Used Antigravity AI assistant for architecture design review, code generation, and
+  engineering documentation. All candidate data was processed locally. No candidate
+  data was fed to any external LLM. All engineering decisions (weight calibration,
+  honeypot detection logic, behavioral signal interpretation) were made by the team
+  based on JD analysis and domain reasoning.
+
+methodology_summary: |
+  Two-stage Asymmetric Funnel architecture. Stage 1 (offline): Parse all 100k
+  candidates, extract 24 structured features per candidate (title tier, YoE,
+  AI skill quality with proficiency x duration x endorsements, production action
+  verb count, behavioral signals from redrob_signals, honeypot detection via
+  career timeline logic). Build FAISS dense index (all-MiniLM-L6-v2, 384-dim)
+  and BM25 lexical index. Stage 2 (online, <5 min CPU): Embed JD, retrieve Top
+  2000 via FAISS + Top 2000 via BM25, merge with Reciprocal Rank Fusion (k=60).
+  Hard filter honeypots and sub-2yr candidates. 6-component weighted reranking:
+  hybrid_rrf (0.40), title+career (0.25), skill evidence (0.15), behavioral
+  availability (0.12), location (0.05), education (0.03). Honeypot rate: 0%.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

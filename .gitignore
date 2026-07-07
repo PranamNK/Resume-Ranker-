@@ -1,0 +1,22 @@
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# Local precomputed indexing artifacts (too large for GitHub)
+artifacts/
+
+# Raw big data sources
+INSTRUCTIONS/candidates.jsonl
+
+# Output CSV submission files
+submission.csv
+
+# Local virtual environments
+.venv/
+env/
+venv/
+ENV/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
